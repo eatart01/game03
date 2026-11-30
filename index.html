@@ -1255,11 +1255,19 @@ html.new-art .na-kills { color:#c9b08a; font-size:.85em }
 .na-endcard small { display:block; margin-top:10px; text-align:center; color:#a8936f; font-size:12px }
 @keyframes na-endcard { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
 @keyframes na-endleave { to { opacity:0 } }
-/* 塔樓視窗開著時：左上資訊框縮在樓層按鈕上方那一格（寬度不超過左側欄），兩行排列，不蓋到右邊的名單 */
-html.new-art main.inspecting #tower-hud { display:grid; grid-template-columns:auto minmax(0,auto); justify-content:start; align-items:center; row-gap:0; column-gap:8px; height:auto; min-width:0; max-width:calc(16vw - 18px); padding:2px 8px 2px 30px; overflow:hidden; top:clamp(3px,.75vh,10px) }
-html.new-art main.inspecting #tower-hud::before { left:7px; width:15px; height:15px; margin-top:-7.5px }
-html.new-art main.inspecting #gold { font-size:clamp(13px,1.6vh,17px); grid-column:1/-1; line-height:1.25 }
-html.new-art main.inspecting #tower-life, html.new-art main.inspecting #tower-population { font-size:clamp(10px,1.2vh,13px); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0 }
+/* 塔樓視窗開著時：左上資訊框改成貼頂的一行（固定字級，不省略文字），右上準備時間往上移、字縮小，兩邊都在面板上緣之上 */
+html.new-art main.inspecting #tower-hud { display:flex; flex-wrap:nowrap; align-items:center; gap:10px; top:5px; height:28px; min-width:0; max-width:none; padding:0 12px 0 30px; white-space:nowrap }
+html.new-art main.inspecting #tower-hud::before { left:8px; width:15px; height:15px; margin-top:-7.5px }
+html.new-art main.inspecting #gold { font-size:15px; line-height:1 }
+html.new-art main.inspecting #tower-life, html.new-art main.inspecting #tower-population { font-size:12.5px; line-height:1; white-space:nowrap }
+html.new-art main.inspecting > header { padding-top:7px; font-size:14px; color:#c9b08a }
+/* 防禦部按鈕：塔樓生命低於 70% 時外框變紅，柔和呼吸（不閃） */
+html.new-art #tower-card .tower-floors button.na-tower-low { outline:2px solid #c8453c; animation:na-low-breathe 2.4s ease-in-out infinite }
+@keyframes na-low-breathe { 0%,100% { box-shadow:0 0 3px #c8453c55 } 50% { box-shadow:0 0 10px #c8453caa } }
+/* 版本小字：第一次按開始戰鬥前才顯示 */
+#na-version { margin-right:16px; align-self:center; font-size:12px; color:#c9b08a; opacity:.45; transition:opacity .6s }
+#na-version.gone { opacity:0 }
+@media (pointer:coarse) and (max-width:1050px) { #na-version { display:none } }
 @keyframes na-sign-draw { to { stroke-dashoffset:0 } }
 @keyframes na-seal { from { opacity:0; transform:scale(1.25) } to { opacity:1; transform:scale(1) } }
 /* 美術切換：0.6 秒暗下、換畫法、0.6 秒亮回來（不閃） */
@@ -1267,11 +1275,17 @@ html.new-art main.inspecting #tower-life, html.new-art main.inspecting #tower-po
 .art-swap-veil.out { animation:art-veil-out .6s ease forwards }
 @keyframes art-veil-in { from { opacity:0 } to { opacity:.85 } } @keyframes art-veil-out { from { opacity:.85 } to { opacity:0 } }
 #controls-menu .art-style-row[hidden] { display:none }
+.council-note { color:#e6c36a }
+#na-income { display:none }
+html.new-art #na-income { display:inline; pointer-events:auto; cursor:help; font-weight:700; font-variant-numeric:tabular-nums; font-size:14px; white-space:nowrap }
+html.new-art #na-income[data-sign="up"] { color:#8fd18a } html.new-art #na-income[data-sign="down"] { color:#e08a72 } html.new-art #na-income[data-sign="zero"] { color:#a8936f }
+html.new-art main.inspecting #na-income { font-size:12.5px }
+#fee-title .cleared-stage { margin-left:.5em; padding:.1em .55em; font-size:.62em; font-weight:700; vertical-align:middle; color:#f6dca0; background:#3a2e20; border:1px solid #b8925a; white-space:nowrap }
 </style>
 </head>
 <body>
 <main>
-  <header><span id="clock"></span></header>
+  <header><span id="na-version" aria-hidden="true">版本 新版02</span><span id="clock"></span></header>
   <button class="phone-only" id="phone-settings" type="button" aria-label="設定">⚙</button>
   <button class="phone-only" id="phone-enter" type="button">進入塔樓</button>
   <span id="speed-toast" role="status" hidden></span>
@@ -1281,7 +1295,7 @@ html.new-art main.inspecting #tower-life, html.new-art main.inspecting #tower-po
     <div id="battle-tower-meter" tabindex="0" role="meter" aria-label="塔樓生命" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="10000"><div id="battle-tower-lag"></div><div id="battle-tower-fill"></div><span id="battle-tower-tooltip" aria-hidden="true">10000 / 10000</span></div>
   </div>
   <aside id="na-party" aria-label="隊伍狀態" hidden></aside>
-  <div id="tower-hud"><span id="gold"></span><span id="tower-life"></span><span id="tower-population"></span></div>
+  <div id="tower-hud"><span id="gold"></span><span id="na-income"></span><span id="tower-life"></span><span id="tower-population"></span></div>
   <canvas id="coin-effects" aria-hidden="true"></canvas>
   <div id="unit-tooltip" hidden></div>
   <canvas tabindex="0" width="1600" height="680" aria-label="左方塔樓與傭兵迎戰從右側進軍的小怪"></canvas>
@@ -1972,6 +1986,7 @@ const justicePlans = [
 ];
 let battleOpeningGold = 0;
 let settlementSummary = null;
+let naFixedIncome = {underground:0, dividends:0};   // 上一場結算的固定收入（地下城營業＋配息），左上用來估每場淨收入
 
 function waveBrief(stage) {
   const pattern = stage % 3 === 0 ? "上路密集" : "正面進攻";
@@ -2061,9 +2076,22 @@ let coins = [];
 
 function updateGoldDisplay() {
   gold.textContent = "$" + balance;
+  try { updateFixedIncome(); } catch (error) { /* 載入初期隊伍資料還沒準備好，之後會再更新 */ }
   if (phase === "battle") updateEmergencyRepair();
   if (emergencyAvailable()) updateRetreatOptions();
   if (!towerCard.inert) renderTowerRoom();
+}
+
+// 左上金幣右側：每場固定收支的淨額（上場地下城營業＋配息 − 下場薪水 − 下場貸款應繳）；只在新版美術顯示
+function updateFixedIncome() {
+  const el = document.querySelector("#na-income"); if (!el) return;
+  const wages = recruits.filter(member => !isWashing(member)).reduce((sum, member) => sum + member.wage, 0);
+  let debt = 0; try { debt = forecastPayments(loans.map(loan => ({...loan})), elapsedBattles + 1); } catch (error) { debt = 0; }
+  const income = naFixedIncome.underground + naFixedIncome.dividends, net = income - wages - debt;
+  el.textContent = "(" + (net >= 0 ? "+" : "−") + Math.abs(net).toLocaleString("en-US") + ")";
+  el.dataset.sign = net > 0 ? "up" : net < 0 ? "down" : "zero";
+  el.title = "每場固定收支（估）\n地下城營業 +" + naFixedIncome.underground.toLocaleString("en-US") + "\n配息 +" + naFixedIncome.dividends.toLocaleString("en-US") +
+    "\n全隊薪水 −" + wages.toLocaleString("en-US") + "\n貸款應繳 −" + debt.toLocaleString("en-US") + "\n不含打怪掉的金幣";
 }
 
 function drawCoin(ctx, now, coin) {
@@ -2239,8 +2267,10 @@ function endRun(now) {
   updateControls(now);
 }
 
+let clearedStage = null;   // 剛打完的關卡，顯示在結算視窗標題旁
 function settleWave(now, mercyPlan = null) {
   const retreat = mercyPlan !== null;
+  clearedStage = {stage:round, contract:retreat};
   naBanner(retreat ? "契約通關" : "勝利", "第 " + round + " 關");
   const retryStage = retreat && mercyRetriesStage();
   elapsedBattles++;
@@ -2353,6 +2383,7 @@ function settleWave(now, mercyPlan = null) {
   settleUnderground();
   settlementSummary.rooms = underground.rooms - beforeRooms;
   settlementSummary.underground = balance - beforeUnderground;
+  naFixedIncome = {underground:settlementSummary.underground, dividends:settlementSummary.dividends ?? 0};
   settlementSummary.growth = (population ?? 0) - (beforePopulation ?? 0);
   if (settlementSummary.growth > 0) underground.lastPopulationGrowth = settlementSummary.growth;
   if (retreat) monsters = [];
@@ -3390,6 +3421,8 @@ function drawDefectorMarks(unit, time) {
 
 // ===== 第 22 批：戰鬥 HUD 隊伍面板（右上，固定 230×212；最多列 7 人，其餘顯示「另外 N 人」）=====
 const naParty = document.querySelector("#na-party");
+const naDefenseAlert = document.querySelector('.tower-floors [data-floor-room="defense"]');
+let naVersionShown = true;   // 第一次真的開戰後就收起版本小字，整場不再顯示
 let naPartyAt = 0, naPartyKey = "";
 function updateNaParty(now) {
   const show = newArt() && phase === "battle";
@@ -3742,6 +3775,8 @@ function paint(now) {
   drawLevelUps(now);
   if (newArt()) { drawBossIntro(now); drawWaveHud(now); }
   updateNaParty(now);
+  if (naVersionShown && phase === "battle") { naVersionShown = false; const v = document.querySelector("#na-version"); if (v) { v.classList.add("gone"); setTimeout(() => v.remove(), 650); } }
+  naDefenseAlert?.classList.toggle("na-tower-low", newArt() && towerHealth < rules.towerHealth * .7);
   updateUnitTooltip(visible, monsters);
   if (showUnlockGuide()) {
     const anchor = towerPoint(69, 64);
@@ -3910,6 +3945,7 @@ button.addEventListener("click", () => {
     councilView = false;
     councilNextAt = null;
     councilReport = [];
+    councilNote = "";
     councilPage = 0;
     hero.gems.fill(null);
     hero.trainingLevel = 0;
@@ -5270,6 +5306,10 @@ const teamGrievance = () => recruits.reduce((sum, member) => sum + member.wage +
 function karaokeEstimate() {
   return [Math.max(karaokeBaseFee, 20 * teamGrievance()), Math.max(karaokeBaseFee, 30 * teamGrievance())];
 }
+// 唱歌預估：以目前薪資算出中間值；實際帳單在這個數字的 ±20% 內（最低仍是基本費 5 萬）
+function karaokeGuess() {
+  return Math.max(karaokeBaseFee, 25 * teamGrievance());
+}
 
 function takePartyToKaraoke() {
   if (!underground.businesses.karaoke || underground.karaokeBooking || karaokeCooldown() > 0) return;
@@ -5278,7 +5318,7 @@ function takePartyToKaraoke() {
 
 // 戰後結算完才出帳：基本費 5 萬含 3 小時，超出先算延長（每小時 1 萬，最多 3 小時），其餘拆成點餐
 function buildKaraokeBill() {
-  const total = Math.max(karaokeBaseFee, 30 * teamGrievance());
+  const total = Math.max(karaokeBaseFee, Math.round(25 * teamGrievance() * (.8 + Math.random() * .4) / 100) * 100);
   const rows = [{name:"包廂基本費（3 小時）", cost:karaokeBaseFee}];
   let extra = total - karaokeBaseFee;
   const hours = Math.min(3, Math.floor(extra / 10000));
@@ -5531,8 +5571,10 @@ const cityGroups = {homes:"住宅", industry:"工業", commerce:"商業", utilit
 let cityGroup = "all";
 let cityPage = 0;
 const councilUnlock = 33;
-const councilPlans = [{size:2,fee:20000,label:"初級"},{size:4,fee:40000,label:"中階"},
-  {size:6,fee:60000,label:"高階"},{size:1,fee:30000,label:"即時"}];
+// 專業議會：只能付錢問。1 項 10 萬（休會 3 場）、2 項 26 萬（休會 5 場）；兩個按鈕共用休會。
+// 找不到建議：退 90%、不休會；買 2 項只找到 1 項：只收 1 項的錢、休會照 1 項算。
+const councilPlans = [{size:1,fee:100000,cooldown:3},{size:2,fee:260000,cooldown:5}];
+let councilNote = "";
 let councilView = false;
 let councilNextAt = null;
 let councilReport = [];
@@ -6101,14 +6143,28 @@ function councilRecommendations() {
 function orderCouncilReport(index) {
   const plan = councilPlans[index];
   if (!plan || victories < councilUnlock || underground.openedAt === null || balance < plan.fee) return false;
-  const instant = plan.size === 1;
-  if (!instant && councilNextAt !== null && elapsedBattles < councilNextAt) return false;
-  const recommendations = councilRecommendations();
-  if (recommendations.length < plan.size) return false;
+  if (councilNextAt !== null && elapsedBattles < councilNextAt) return false;
   moveGold(-plan.fee,"operating","專業議會報告");
-  councilReport = recommendations.slice(0,plan.size);
+  const recommendations = councilRecommendations();
+  const found = Math.min(plan.size, recommendations.length);
   councilPage = 0;
-  if (!instant) councilNextAt = elapsedBattles + 5;
+  if (!found) {
+    const refund = Math.round(plan.fee * .9);
+    moveGold(refund,"operating","專業議會退費");
+    councilReport = [];
+    councilNote = "議會報告：地下城一切良好，目前沒有需要的建設。已退還 90%（" + refund.toLocaleString("en-US") + " 金）。";
+    return true;
+  }
+  councilReport = recommendations.slice(0, found);
+  if (found < plan.size) {
+    const single = councilPlans[0], refund = plan.fee - single.fee;
+    moveGold(refund,"operating","專業議會退費");
+    councilNextAt = elapsedBattles + single.cooldown;
+    councilNote = "只找到 " + found + " 項值得做的建設，已退還差額 " + refund.toLocaleString("en-US") + " 金。";
+  } else {
+    councilNextAt = elapsedBattles + plan.cooldown;
+    councilNote = "";
+  }
   return true;
 }
 
@@ -6146,10 +6202,10 @@ function renderCouncil() {
   const live = active ? councilRecommendations() : [];
   const available = new Map(live.map(item => [item.index,item]));
   const format = amount => amount.toLocaleString("en-US");
-  const plans = councilPlans.map(({size,fee,label},index) =>
+  const plans = councilPlans.map(({size,fee,cooldown},index) =>
     '<button data-room-action="council-order" data-index="' + index + '"' +
-    (!active || live.length < size || balance < fee || (size > 1 && wait) ? ' disabled' : '') +
-    '>' + label + ' · ' + size + ' 項 · ' + format(fee) + ' 金</button>').join("");
+    (!active || balance < fee || wait ? ' disabled' : '') + ' title="用完議會休會 ' + cooldown + ' 場">' +
+    (wait ? '議會休會中 · 還要 ' + wait + ' 場' : '請議會建議 ' + size + ' 項 · ' + format(fee) + ' 金' + (balance < fee ? '（現金不足）' : '')) + '</button>').join("");
   const pages = Math.max(1,Math.ceil(councilReport.length / 3));
   councilPage = limit(councilPage,0,pages - 1);
   const rows = councilReport.slice(councilPage * 3,councilPage * 3 + 3).map(({index}) => {
@@ -6163,9 +6219,9 @@ function renderCouncil() {
         "開始建造", cityProjectPrice(index), !current) + '</div>';
   }).join("");
   info.innerHTML = '<h2>地下城專業議會</h2><button data-room-action="city-council">返回地下總覽</button><p>' +
-    (!active ? '請先在 B2 開啟地下城計畫。' : (wait ? '定期報告還需 ' + wait + ' 場' : '定期報告可購買') +
-      ' · 目前有 ' + live.length + ' 個可改善現況的工程') + '</p><div class="city-tabs">' + plans +
-    '</div><div class="city-projects">' + rows + '</div>' +
+    (!active ? '請先在 B2 開啟地下城計畫。' : '付費請議會分析地下城的缺電、缺水、住房、就業與污染，列出現在最該蓋的建設。建議可以直接按「開始建造」開工。') +
+    '</p><div class="city-tabs">' + plans + '</div>' + (councilNote ? '<p class="council-note">' + councilNote + '</p>' : '') +
+    '<div class="city-projects">' + rows + '</div>' +
     (pages > 1 ? '<div class="city-tabs"><button data-room-action="council-prev"' + (councilPage ? '' : ' disabled') +
       '>上一頁</button> ' + (councilPage + 1) + '／' + pages + ' <button data-room-action="council-next"' +
       (councilPage + 1 === pages ? ' disabled' : '') + '>下一頁</button></div>' : '');
@@ -6198,8 +6254,7 @@ function renderCity() {
     ["缺電",stats.powerUse - stats.power,"utility"],["缺水",stats.waterUse - stats.water,"utility"],
     ["住房不足",people - stats.housing,"homes"],["職缺不足",Math.ceil(people * .6) - stats.jobs,"industry"]
   ].sort((a,b) => b[1] - a[1])[0];
-  const mostUrgent = shortage[1] > 0 ? '<p class="city-urgent">' + shortage[0] + ' ' + shortage[1] +
-    ' <button data-room-action="city-group" data-city-group="' + shortage[2] + '">查看建設</button></p>' : '';
+  const mostUrgent = "";   // 不再自動提示最急迫的項目；要知道該蓋什麼，請付費問專業議會
   const meter = (label, use, capacity) => '<span' + (use > capacity ? ' class="shortfall"' : '') + '>' +
     label + ' ' + use + '／' + capacity + '</span>';
   const count = !phoneLayout.matches && people ? Math.min(16, Math.max(1, Math.ceil(people / 15))) : 0;
@@ -6538,10 +6593,10 @@ function renderUnderground() {
       const [low, high] = karaokeEstimate();
       const bill = underground.karaokeBill;
       const booked = underground.karaokeBooking;
-      info.innerHTML += '<p>全隊唱歌預估 ' + low.toLocaleString("en-US") + '～' + high.toLocaleString("en-US") +
-        ' 金（基本費 5 萬，加點另計）· 70% 機率全隊情緒 +2 · 下一場打完結帳</p><button data-room-action="underground-karaoke-party"' +
-        (booked || karaokeCooldown() ? ' disabled' : '') + '>' + (booked ? '已預約包廂' : karaokeCooldown() ?
-          karaokeAfterglow[underground.karaokePhrase ?? 0] + ' · 再 ' + karaokeCooldown() + ' 場' : '帶全隊去唱歌') + '</button><p>' +
+      info.innerHTML += '<p>全隊唱歌預估約 <strong>' + karaokeGuess().toLocaleString("en-US") +
+        ' 金</strong>（實際可能 ±20%，最低 5 萬）· 70% 機率全隊情緒 +2 · 下一場打完結帳</p><button data-room-action="underground-karaoke-party"' +
+        (booked || karaokeCooldown() ? ' disabled' : '') + '>' + (booked ? '已預約包廂 · 約 ' + karaokeGuess().toLocaleString("en-US") + ' 金' : karaokeCooldown() ?
+          karaokeAfterglow[underground.karaokePhrase ?? 0] + ' · 再 ' + karaokeCooldown() + ' 場' : '帶全隊去唱歌 · 約 ' + karaokeGuess().toLocaleString("en-US") + ' 金') + '</button><p>' +
         (recruits.map(member => member.name + ' · ' + moodText(member)).join('　') || '目前沒有傭兵') + '</p>' +
         (bill ? '<p>最近帳單 ' + bill.target.toLocaleString("en-US") + ' 金 · ' + (bill.success ? '傭兵情緒提升' : '情緒持平') + '</p>' : '');
     }
@@ -6714,6 +6769,31 @@ towerCard.addEventListener("change", event => {
   }
 });
 
+// 財務室三條線：身家（現金＋投資現值−欠款）、欠款（貸款未還總額）、本業收入（營運收入−營運支出，不含借還款與買賣投資）
+const outstandingDebt = () => loans.reduce((total, loan) => total + (loan.remaining ?? 0), 0);
+const investmentsWorth = () => investments.reduce((total, holding) => total +
+  holding.units * (holding.product.marketKey ? investmentPrice(holding.product) : holding.redemption ?? holding.entryPrice), 0);
+function financeChart3(history) {
+  if (!history.length) return '<p>完成第一場戰鬥後顯示走勢。</p>';
+  const lines = [["netWorth","身家","#f6cd78"],["debt","欠款","#f09789"],["core","本業收入","#95d5a1"]];
+  const val = (row, key) => key === "core" ? (row.operating ?? 0) - (row.spending ?? 0) : row[key] ?? null;
+  const all = history.flatMap(row => lines.map(([key]) => val(row, key))).filter(v => v !== null);
+  const hi = Math.max(1, ...all), lo = Math.min(0, ...all), span = hi - lo || 1;
+  const last = history.length - 1, x = i => last ? 110 + i * 850 / last : 535, y = v => 151 - (v - lo) * 123 / span;
+  const grid = [lo, lo + span / 2, hi].map(v => '<path d="M110 ' + y(v) + 'H965" stroke="' + (Math.abs(v) < span * .001 ? "#a08868" : "#705c48") + '"/><text x="105" y="' + (y(v) + 5) +
+    '" text-anchor="end" fill="#decaaf" font-size="15">' + Math.round(v).toLocaleString("en-US") + '</text>').join("") +
+    (lo < 0 ? '<path d="M110 ' + y(0) + 'H965" stroke="#a08868" stroke-dasharray="6 5"/>' : '');
+  const traces = lines.map(([key, name, color]) => {
+    const pts = history.map((row, i) => [i, val(row, key), row.attempt]).filter(([, v]) => v !== null);
+    if (!pts.length) return "";
+    return '<polyline fill="none" stroke="' + color + '" stroke-width="3" points="' + pts.map(([i, v]) => x(i) + ',' + y(v)).join(" ") + '"/>' +
+      pts.map(([i, v, a]) => '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="4" fill="' + color + '"><title>第 ' + a + ' 場 · ' + name + ' ' + Math.round(v).toLocaleString("en-US") + ' 金</title></circle>').join("");
+  }).join("");
+  return '<svg class="finance-trend" viewBox="0 0 1000 180" role="img" aria-label="每場身家、欠款與本業收入走勢">' + grid + traces +
+    '<text x="110" y="174" fill="#decaaf" font-size="15">第 ' + history[0].attempt + ' 場</text>' +
+    (last ? '<text x="965" y="174" text-anchor="end" fill="#decaaf" font-size="15">第 ' + history[last].attempt + ' 場</text>' : '') + '</svg>';
+}
+
 function renderFinance() {
   roster.hidden = true;
   if (financeAdvisorView) {
@@ -6752,10 +6832,15 @@ function renderFinance() {
     '<p>下一場應付 <strong>' + money(payroll + debt) + '</strong> · 薪資 ' + money(payroll) + ' · 貸款 ' + money(debt) + '</p>' +
     '<p>' + outlook + ' <small>（近 5 場營運收支＋既有還款，假設無新增借貸或投資交易）</small></p>' +
     '<div class="finance-report">' + ranges + '<button data-room-action="finance-details" aria-pressed="' +
-    financeDetails + '">' + (financeDetails ? '顯示走勢' : '收支明細') + '</button><span style="color:#f6cd78">現金</span>' +
-    '<span style="color:#95d5a1">流入 ' + money(sum(history,"income")) + '</span>' +
-    '<span style="color:#f09789">流出 ' + money(sum(history,"expense")) + '</span>' +
-    '<span>流入含借款 ' + money(sum(history,"financing")) + '</span></div>' + (financeDetails ? financeBreakdown(history, money) : financeChart(history));
+    financeDetails + '">' + (financeDetails ? '顯示走勢' : '收支明細') + '</button>' +
+    (phoneLayout.matches ? '<span style="color:#f6cd78">現金</span>' +
+      '<span style="color:#95d5a1">流入 ' + money(sum(history,"income")) + '</span>' +
+      '<span style="color:#f09789">流出 ' + money(sum(history,"expense")) + '</span>' +
+      '<span>流入含借款 ' + money(sum(history,"financing")) + '</span></div>' + (financeDetails ? financeBreakdown(history, money) : financeChart(history)) :
+     '<span style="color:#f6cd78">身家 ' + money(balance + investmentsValue - outstanding) + '</span>' +
+      '<span style="color:#f09789">欠款 ' + money(outstanding) + '</span>' +
+      '<span style="color:#95d5a1">本業收入 平均每場 ' + money(history.length ? (sum(history,"operating") - sum(history,"spending")) / history.length : 0) + '</span></div>' +
+      (financeDetails ? financeBreakdown(history, money) : financeChart3(history)));
 }
 
 function renderManagementRoom() {
@@ -9151,6 +9236,7 @@ function showPaymentDialog() {
   document.querySelector("#settlement-detail").hidden = settlementStage !== "daily";
   const overview = document.querySelector("#settlement-overview");
   document.querySelector("#fee-title").textContent = settlementStage === "daily" ? (victories >= finalStage ? "全破 · 最終結算" : "日常結算") : settlementStage === "request" ? (items[0]?.label ?? "個別請求") : "進階事項";
+  if (settlementStage === "daily" && clearedStage) document.querySelector("#fee-title").insertAdjacentHTML("beforeend", ' <small class="cleared-stage">第 ' + clearedStage.stage + ' 關 ' + (clearedStage.contract ? "契約通關" : "通關") + '</small>');
   overview.textContent = "現金 " + balance.toLocaleString("en-US") + " 金" +
     (summary && settlementStage === "daily" ?
       (summary.retreat ? (summary.retryStage ? " · 契約撤退，重挑同關" : " · 契約通關") + " · 求饒費 " + summary.retreatCost + " · 貸款 +" + summary.mercyPrincipal : "") +
@@ -9297,7 +9383,7 @@ payDialog.addEventListener("close", () => {
   if (phase === "settlement") {
     applyAutoSupply();
     if (advisorAuto) commissionFinanceReport(true);
-    financeHistory.push({...cashFlow, balance, attempt:elapsedBattles});
+    financeHistory.push({...cashFlow, balance, attempt:elapsedBattles, debt:outstandingDebt(), netWorth:balance + investmentsWorth() - outstandingDebt()});
     cashFlow = emptyCashFlow();
     phase = victories >= finalStage ? "completed" : "preparation";
     if (phase === "completed") { syncMusic(); naEndCard(true); }
