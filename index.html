@@ -999,6 +999,17 @@ html.new-art #battle-tower-health { padding:6px 12px 6px 8px; background:linear-
 html.new-art #battle-tower-health [role=meter] { width:220px; height:14px }
 html.new-art #action:has(#fight) #count { padding:6px 12px; background:linear-gradient(#2a2119ee,#1f1913ee); border:2px solid #120e0b; outline:1px solid #6d5a44; color:var(--na-text) }
 html.new-art #action #count:empty { display:none }
+#na-wavecard { display:none }
+html.new-art main.inspecting #na-wavecard.on { display:block; width:11.6vw; height:119px; box-sizing:border-box; padding:5px 10px; overflow:hidden; text-align:left; background:linear-gradient(#2a2119ee,#1f1913ee); border:2px solid #120e0b; outline:1px solid #6d5a44; color:var(--na-text) }
+html.new-art main.inspecting #action:has(#na-wavecard.on) #count { display:none }
+html.new-art main.inspecting #fight { width:11.6vw; min-width:0; box-sizing:border-box }
+#na-wavecard small { display:flex; justify-content:space-between; font-size:12px; line-height:15px; color:#a8957a; margin-bottom:3px; white-space:nowrap }
+#na-wavecard small i { font-style:normal; color:#c9a36a }
+#na-wavecard b { display:block; font-size:15px; font-weight:700; line-height:19px; color:#f1dfba; white-space:nowrap }
+#na-wavecard span { display:block; font-size:14px; line-height:18px; color:#d9c4a0; white-space:nowrap }
+#na-wavecard em { display:block; font-size:12px; line-height:16px; font-style:normal; color:#b89a6a; white-space:nowrap }
+html.new-art main.inspecting #action:has(#fight) #count { width:605px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; font-size:20px }
+html.new-art main.inspecting #floor-life:not([hidden]) { width:68.4vw }
 html.new-art #critical-actions { padding:6px; background:linear-gradient(#2a2119ee,#1f1913ee); border:2px solid #120e0b; outline:1px solid #6d5a44 }
 html.new-art #critical-actions button { background:#2a221b; color:var(--na-text); border:1px solid #6d5a44; border-radius:1px; padding:.45em .8em; transition:background .6s, border-color .6s }
 html.new-art #critical-actions button[data-emergency="rescue"]:enabled { background:#4a3920; border-color:#c9a36a; color:#f6dca0 }
@@ -1265,7 +1276,7 @@ html.new-art main.inspecting > header { padding-top:7px; font-size:14px; color:#
 html.new-art #tower-card .tower-floors button.na-tower-low { outline:2px solid #c8453c; animation:na-low-breathe 2.4s ease-in-out infinite }
 @keyframes na-low-breathe { 0%,100% { box-shadow:0 0 3px #c8453c55 } 50% { box-shadow:0 0 10px #c8453caa } }
 /* 版本小字：第一次按開始戰鬥前才顯示 */
-#na-version { margin-right:16px; align-self:center; font-size:12px; color:#c9b08a; opacity:.45; transition:opacity .6s }
+#na-version { position:fixed; top:4px; right:8px; margin:0; font-size:9px; color:#c9b08a; opacity:.22; transition:opacity .6s; z-index:5; pointer-events:none; white-space:nowrap }
 #na-version.gone { opacity:0 }
 @media (pointer:coarse) and (max-width:1050px) { #na-version { display:none } }
 @keyframes na-sign-draw { to { stroke-dashoffset:0 } }
@@ -1275,6 +1286,94 @@ html.new-art #tower-card .tower-floors button.na-tower-low { outline:2px solid #
 .art-swap-veil.out { animation:art-veil-out .6s ease forwards }
 @keyframes art-veil-in { from { opacity:0 } to { opacity:.85 } } @keyframes art-veil-out { from { opacity:.85 } to { opacity:0 } }
 #controls-menu .art-style-row[hidden] { display:none }
+/* 新版美術：所有下拉選單統一成地精商店「給誰」那種深底暖框樣式 */
+html.new-art select { padding:4px 8px; font:inherit; font-size:1em; color:#f2dfbc; background:#211a16; border:1px solid #ad8663; border-radius:0; outline:none; transition:border-color .6s }
+html.new-art select:hover, html.new-art select:focus-visible { border-color:#f1cf8c }
+html.new-art select option { color:#f2dfbc; background:#211a16 }
+/* Boss 登場：黑邊延伸到螢幕上下緣（在 UI 下面）；名牌與血條固定在上方中間 */
+.na-band, #na-bossbar, #na-bosssub { display:none }
+html.new-art .na-band.on { display:block; position:fixed; left:0; right:0; background:#0b0807; z-index:0; pointer-events:none; top:0 }
+html.new-art #na-bandbot.on { bottom:0 }
+html.new-art #na-bossbar.on { display:block; position:fixed; left:50%; top:20px; width:38.3vw; height:84px; margin-left:-19.15vw; box-sizing:border-box; z-index:1; pointer-events:none; transform-origin:50% 0;
+  background:linear-gradient(#2c2219,#1d1611); border:2px solid #120c09; outline:1px solid #b8925a; outline-offset:-6px }
+#na-bossbar .pt { position:absolute; left:12px; top:12px; width:56px; height:56px; background:#15100c }
+#na-bossbar .pt i { position:absolute; inset:12px; background:var(--bb,#6a7088); border-top:5px solid var(--ba,#8a90a8) }
+#na-bossbar .pt i::before { content:""; position:absolute; left:5px; top:9px; width:6px; height:4px; background:#f0d070; box-shadow:13px 0 #f0d070 }
+#na-bossbar .pt i::after { content:""; position:absolute; left:6px; top:19px; width:18px; height:3px; background:#150f0c }
+#na-bossbar .tx { position:absolute; left:80px; top:11px }
+#na-bossbar small { display:block; font-size:13px; color:#c9b08a; white-space:nowrap }
+#na-bossbar strong { display:block; margin-top:2px; font-size:24px; color:#f6dca0; font-weight:700; white-space:nowrap }
+#na-bossbar .hp { position:absolute; left:46%; right:3%; top:28px; height:18px; background:#3a2c22; border:1px solid #120c09 }
+#na-bossbar .hp i { position:absolute; left:0; top:0; bottom:0 }
+#na-bossbar .hp .lag { background:#c9a36a }
+#na-bossbar .hp .fl { background:#b8473a }
+#na-bossbar .hp::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#12090959 calc(10% - 1px) 10%) }
+#na-bossbar .num { position:absolute; right:3%; top:52px; font-size:12px; color:#d9c4a0; white-space:nowrap }
+#na-bossbar .dead { position:absolute; left:46%; right:3%; top:28px; height:20px; line-height:20px; box-sizing:border-box; text-align:center; background:#140c08cc; color:#d4ab68; font-weight:700; font-size:14px; font-style:normal; opacity:0; z-index:1 }
+html.new-art #na-bosssub.on { display:block; position:fixed; left:0; right:0; transform:translateY(-50%); text-align:center; font-size:22px; letter-spacing:.12em; color:#f2e4c4; z-index:0; pointer-events:none }
+/* 裝備損壞與修理：壞掉＝紅框＋「壞」字；快壞＝橘黃耐久條慢慢呼吸；修理按鈕色調貼近背景 */
+.hero-inspect { position:relative }
+.hero-inspect.gear-mode > :is(p,small) { max-width:42%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.doll-slot .gear-tag { position:absolute; right:1px; top:1px; font-size:11px; line-height:14px; padding:0 3px; color:#e9cdc6; background:#7e3a31; font-weight:400 }
+.doll-slot.gear-low i { background:#c58a3c; animation:gear-low-breath 2.4s ease-in-out infinite }
+@keyframes gear-low-breath { 0%,100% { opacity:.5 } 50% { opacity:1 } }
+html.new-art #tower-info .doll-slot.equipped.gear-broken { border:1px solid #8c4438; background:#241713; outline:1px solid #17120e; color:#8a7a68 }
+#tower-info .doll-slot.gear-broken svg { filter:grayscale(.7) brightness(.62); opacity:.8 }
+#tower-info .doll-slot.gear-broken i { width:0 !important }
+.hero-inspect .gear-broken-note { color:#c07a6c }
+.gear-repair-row { position:absolute; right:0; top:.3em; width:55.5%; display:grid; grid-template-columns:1fr 1fr; gap:4px }
+#tower-info .gear-repair-row button { min-height:0; height:clamp(24px,3.4cqh,34px); padding:0 .4em; background:#2b2218; color:#c9b08a; border:1px solid #5b4a37; border-radius:0; letter-spacing:0; transition:background .6s,color .6s,border-color .6s }
+#tower-info .gear-repair-row button:not(:disabled):hover { background:#3a2d1f; color:#efd1a6; border-color:#8a7050 }
+#tower-info .gear-repair-row button:disabled { background:#1f1914; color:#6d5d4a; border:1px dashed #4d4033 }
+#tower-roster button { position:relative }
+.gear-alert { position:absolute; right:5px; top:5px; width:8px; height:8px; border-radius:4px; background:#b0493c }
+@media (pointer:coarse) and (max-width:1050px) { .gear-repair-row { position:static; width:auto; margin:.3em 0 } .hero-inspect.gear-mode > :is(p,small) { max-width:none; white-space:normal } }
+/* 裝備格：空格＝灰暗剪影＋虛線框；已裝備＝全彩＋實線暖框＋耐久條；商店選中可裝備的商品時，對應空格慢慢亮淡金框 */
+html.new-art #tower-info .doll-slot:not(.equipped) { background:#1a1511; border:1px dashed #4d4033; outline:0; color:#6d5d4a }
+html.new-art #tower-info .doll-slot:not(.equipped) svg { filter:grayscale(1) brightness(.62) contrast(.8); opacity:.55 }
+html.new-art #tower-info .doll-slot:not(.equipped) small { color:#6d5d4a }
+html.new-art #tower-info .doll-slot.equipped { background:#2e2519; border:1px solid #8a7050; outline:1px solid #17120e; color:#efd1a6 }
+html.new-art #tower-info .doll-slot.equipped small { color:#efd1a6; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+html.new-art #tower-info .doll-slot[aria-pressed="true"] { border-color:#f1cf8c; border-style:solid; outline:1px solid #f1cf8c }
+html.new-art #tower-info .doll-slot:not(.equipped):hover svg { opacity:.8 }
+html.new-art #tower-info .gear-shop-doll .gear-compatible { border:1px solid #c7a15e; animation:na-slot-hint 2.4s ease-in-out infinite }
+html.new-art #tower-info .gear-shop-doll .gear-compatible svg { opacity:.85 }
+@keyframes na-slot-hint { 0%,100% { box-shadow:0 0 0 0 #f1cf8c00 } 50% { box-shadow:0 0 0 2px #f1cf8c66, 0 0 10px #f1cf8c44 } }
+/* 技能格：還沒解鎖的格子退到背景——鎖變暗褐剪影、文字調暗、細虛線框；「可裝備」維持金色當唯一焦點 */
+html.new-art .hero-room .hero-skill-grid > button.skill-locked { background:#1a1511; border:1px dashed #4d4033; outline:0; color:#8a7a64 }
+html.new-art .hero-room .hero-skill-grid > button.skill-locked svg { filter:grayscale(1) sepia(.35) brightness(.5); opacity:.85 }
+html.new-art .hero-room .hero-skill-grid > button.skill-locked strong { color:#8a7a64; font-weight:500 }
+html.new-art .hero-room .hero-skill-grid > button.skill-locked:hover:enabled svg { opacity:1; filter:grayscale(1) sepia(.35) brightness(.7) }
+/* 財務室帳本與完整報告：收入綠、支出珊瑚紅；只有前 3 名上色，其他米白；比例條淡色 */
+.ledger-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:10px }
+.ledger-col { display:grid; align-content:start; gap:4px }
+.ledger-head { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:4px; border-bottom:1px solid #6d5a44 }
+.ledger-head strong { font-size:1.05em } .ledger-head span { color:#c9b08a; font-size:.9em }
+.ledger-in .ledger-head strong { color:#95d5a1 } .ledger-out .ledger-head strong { color:#f09789 }
+.ledger-row { position:relative; display:flex; justify-content:space-between; gap:12px; padding:3px 2px 6px; color:#e9dcc6 }
+.ledger-row span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .ledger-row b { font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums }
+.ledger-row i { position:absolute; left:2px; bottom:1px; height:3px; border-radius:1px; opacity:.35 }
+.ledger-in .ledger-row i { background:#95d5a1 } .ledger-out .ledger-row i { background:#f09789 }
+.ledger-in .ledger-row.top span, .ledger-in .ledger-row.top b { color:#95d5a1; font-weight:700 }
+.ledger-out .ledger-row.top span, .ledger-out .ledger-row.top b { color:#f09789; font-weight:700 }
+.ledger-row.more, .ledger-row.empty { color:#a8936f }
+.ledger-full { margin-top:10px }
+#finance-report-dialog { width:min(1500px,92vw); height:min(900px,88vh); box-sizing:border-box; padding:22px 30px; overflow:auto; color:#ecdcbc; background:linear-gradient(#2c2219,#1d1611); border:2px solid #120e0b; outline:1px solid #b8925a; animation:na-dialog-in .6s ease both }
+#finance-report-dialog::backdrop { background:#0a0705b0 }
+#finance-report-dialog h2 { margin:0 0 6px; color:#f6dca0 } #finance-report-dialog h2 small, #finance-report-dialog h3 small { color:#a8936f; font-weight:400; font-size:.6em; margin-left:.6em }
+#finance-report-dialog h3 { margin:26px 0 0; color:#c9b08a }
+#finance-report-dialog .report-close { position:absolute; right:14px; top:12px; width:40px !important; min-width:0 !important; height:40px; padding:0 !important; font-size:20px; line-height:1 }
+.ledger-net { margin:14px 0 0; text-align:right; font-size:1.1em } .ledger-net b.in { color:#95d5a1 } .ledger-net b.out { color:#f09789 }
+/* 左上資訊分層：只有塔樓生命會依狀態變色；現金金色；收支與居民改成安靜的米灰／米白；40% 以下整個框變暗紅 */
+html.new-art #tower-population { color:#ead4af; font-weight:400 }
+html.new-art #na-income, html.new-art #na-income[data-sign] { color:#a8936f; font-weight:400 }
+html.new-art #tower-life { transition:color .6s }
+html.new-art #tower-hud[data-hp="2"] #tower-life { color:#e6c36a; font-weight:700 }
+html.new-art #tower-hud[data-hp="3"] #tower-life { color:#e8875a; font-weight:700 }
+html.new-art #tower-hud[data-hp="4"] #tower-life { color:#ee5a4c; font-weight:700; animation:na-hp-breathe 2.4s ease-in-out infinite }
+@keyframes na-hp-breathe { 0%,100% { text-shadow:0 0 0 #ee5a4c00 } 50% { text-shadow:0 0 8px #ee5a4caa } }
+html.new-art #tower-hud { transition:outline-color .6s, border-color .6s }
+html.new-art #tower-hud:is([data-hp="3"],[data-hp="4"]) { outline-color:#a8442c; border-color:#3a120e }
 .council-note { color:#e6c36a }
 #na-income { display:none }
 html.new-art #na-income { display:inline; pointer-events:auto; cursor:help; font-weight:700; font-variant-numeric:tabular-nums; font-size:14px; white-space:nowrap }
@@ -1285,7 +1384,7 @@ html.new-art main.inspecting #na-income { font-size:12.5px }
 </head>
 <body>
 <main>
-  <header><span id="na-version" aria-hidden="true">版本 新版02</span><span id="clock"></span></header>
+  <header><span id="na-version" aria-hidden="true">12012129</span><span id="clock"></span></header>
   <button class="phone-only" id="phone-settings" type="button" aria-label="設定">⚙</button>
   <button class="phone-only" id="phone-enter" type="button">進入塔樓</button>
   <span id="speed-toast" role="status" hidden></span>
@@ -1295,6 +1394,9 @@ html.new-art main.inspecting #na-income { font-size:12.5px }
     <div id="battle-tower-meter" tabindex="0" role="meter" aria-label="塔樓生命" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="10000"><div id="battle-tower-lag"></div><div id="battle-tower-fill"></div><span id="battle-tower-tooltip" aria-hidden="true">10000 / 10000</span></div>
   </div>
   <aside id="na-party" aria-label="隊伍狀態" hidden></aside>
+  <div id="na-bandtop" class="na-band" aria-hidden="true"></div><div id="na-bandbot" class="na-band" aria-hidden="true"></div>
+  <div id="na-bossbar" aria-hidden="true"><div class="pt"><i></i></div><div class="tx"><small></small><strong></strong></div><div class="hp"><i class="lag"></i><i class="fl"></i></div><span class="num"></span><em class="dead">已擊敗</em></div>
+  <div id="na-bosssub" aria-hidden="true"></div>
   <div id="tower-hud"><span id="gold"></span><span id="na-income"></span><span id="tower-life"></span><span id="tower-population"></span></div>
   <canvas id="coin-effects" aria-hidden="true"></canvas>
   <div id="unit-tooltip" hidden></div>
@@ -1310,6 +1412,7 @@ html.new-art main.inspecting #na-income { font-size:12.5px }
     </div>
   </aside>
     <button id="emergency-repair" type="button" hidden></button>
+    <div id="na-wavecard" aria-hidden="true"></div>
     <span id="count"></span>
     <button id="fight" type="button">開始戰鬥</button>
   </div>
@@ -1941,8 +2044,8 @@ function spawnSchedule(total) {
 
 function enemyHealth(multiplier = 1, stage = round) {
   const changes = stage - 1;
-  const rise = 88;
-  const drop = 20;
+  const rise = 100;
+  const drop = 18;
   const smallHealth = rules.monster.health + (rise - drop) * Math.floor(changes / 2) + rise * (changes % 2);
   return Math.round(smallHealth * multiplier);
 }
@@ -2008,6 +2111,7 @@ function updateControls(now) {
   updateEmergencyRepair();
   updateRetreatOptions();
   count.hidden = phase === "battle" || phase === "completed";
+  count.title = "";
   const composition = enemyComposition(wave);
   count.textContent = "小怪 ×" + composition.small +
     (composition.elite ? " ＋ 精英 BOSS ×" + composition.elite : "") +
@@ -2016,9 +2120,16 @@ function updateControls(now) {
   const upcoming = phase === "ready" || phase === "battle" ? round : round + 1;
   if (upcoming === finalStage) count.textContent += " ＋ 終局 BOSS ×1";
   if (phase !== "battle" && phase !== "defeated" && phase !== "completed") {
-    count.textContent += " · " + waveBrief(upcoming);
+    const brief = waveBrief(upcoming);
+    count.title = count.textContent + " · " + brief;
+    const baseText = count.textContent, bp = brief.split(" · ");
+    count.textContent += " · " + bp[0];
     if (victories >= endgameStart) count.textContent += " · 最後 " + (finalStage-victories) + " 場";
-  }
+    const esc = t => String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+    const card = document.querySelector("#na-wavecard");
+    if (card) { card.innerHTML = "<small>下一波" + (victories >= endgameStart ? "<i>最後 " + (finalStage - victories) + " 場</i>" : "") + "</small>" + baseText.split(" ＋ ").map(t => "<b>" + esc(t) + "</b>").join("") + "<span>" + esc(bp[0]) + "</span>" +
+      (bp[1] ? "<em>" + esc(bp[1]) + "</em>" : ""); card.classList.add("on"); }
+  } else document.querySelector("#na-wavecard")?.classList.remove("on");
   button.disabled = phase === "battle" || phase === "settlement";
   const guiding = showUnlockGuide();
   button.textContent = !towerCard.inert ? "返回戰場" : guiding ? "查看新部門" : { ready: "開始戰鬥", battle: "戰鬥中", settlement: "結算中", preparation: "開始戰鬥", waiting: "開始戰鬥", defeated: "重新開始", completed: "開新局" }[phase];
@@ -3203,7 +3314,7 @@ function drawRepairCrew(t) {
 }
 
 // ===== 第 15 批：英雄升級演出（腳下柔光柱、等級牌數字上滑）=====
-function drawNewLevelUps(now) {
+function drawNewLevelUps(now, part = "badge") {
   const c = ctx, sm = k => k * k * (3 - 2 * k), env = (e, a, b, fi, fo) => clamp((e - a) / fi) * clamp((b - e) / fo);
   c.save(); c.textAlign = "center"; c.textBaseline = "alphabetic";
   for (const [index, unit] of heroes.entries()) {
@@ -3211,10 +3322,10 @@ function drawNewLevelUps(now) {
     const x = limit(unit.x, 16, field.width - 16), foot = unit.y + 2;
     // 柔光柱：0.7 秒升起，停一下再慢慢淡掉
     const k = env(e, 0, 2.4, .6, .9), rise = sm(clamp(e / .7)), top = foot - 40 * rise;
-    if (k > 0) {
+    if (k > 0 && part === "light") {
       c.save(); c.translate(x, foot); c.scale(1, .3); const rg = c.createRadialGradient(0, 0, 0, 0, 0, 11);
       rg.addColorStop(0, "rgba(255,222,156," + (.55 * k) + ")"); rg.addColorStop(1, "rgba(255,222,156,0)"); c.fillStyle = rg; c.fillRect(-11, -11, 22, 22); c.restore();
-      for (const [w, al] of [[15, .1], [9, .15], [4, .22]]) { const lg = c.createLinearGradient(0, foot, 0, top);
+      for (const [w, al] of [[22, .09], [14, .13], [8, .17]]) { const lg = c.createLinearGradient(0, foot, 0, top);
         lg.addColorStop(0, "rgba(255,224,160," + (al * 2 * k) + ")"); lg.addColorStop(.65, "rgba(255,224,160," + (al * k) + ")"); lg.addColorStop(1, "rgba(255,224,160,0)");
         c.fillStyle = lg; c.fillRect(x - w / 2, top, w, foot - top); }
       for (let i = 0; i < 6; i++) { const u = ((e + i * .37) % 1.3) / 1.3; c.globalAlpha = k * Math.sin(Math.PI * u) * .75;
@@ -3222,6 +3333,7 @@ function drawNewLevelUps(now) {
       c.globalAlpha = 1;
     }
     // 等級牌：Lv 舊數字往上滑走、新數字從下面滑上來
+    if (part === "light") continue;
     const a = env(e, 0, 3.2, .5, .7); if (a <= 0) continue;
     const roll = sm(clamp((e - .35) / .55)), from = unit.levelFrom ?? heroLevel(unit) - 1, to = heroLevel(unit);
     const bw = 17, bx = x - bw / 2, by = Math.max(2, unit.y - 22 - index % 3 * 3);
@@ -3239,17 +3351,39 @@ function drawNewLevelUps(now) {
 // ===== 第 16 批：Boss 出場（黑邊、名牌滑入、血條填滿 → 縮成上方血條；地面影子慢慢加深）=====
 const bossTitles = [["小頭目", "石角頭目"], ["督軍", "苔背督軍"], ["督軍", "紫刺督軍"], ["督軍", "鐵臂督軍"], ["終局", "深淵領主"]];
 function bossSeen(m, now) { if (m.introAt === undefined) m.introAt = now / 1000; return now / 1000 - m.introAt; }
+let naBossRefs = null, naBossOn = false;
+function naBossUi(st) {
+  if (!naBossRefs) { const q = id => document.querySelector(id);
+    naBossRefs = {top:q("#na-bandtop"), bot:q("#na-bandbot"), bar:q("#na-bossbar"), sub:q("#na-bosssub"), cv:q("main > canvas[tabindex]")}; }
+  const r = naBossRefs; if (!r.bar) return;
+  if (!st) { if (!naBossOn) return; naBossOn = false;
+    for (const el of [r.top, r.bot, r.bar, r.sub]) el.classList.remove("on"); return; }
+  naBossOn = true;
+  const box = r.cv.getBoundingClientRect(), k = box.height / st.H, a = clamp(st.bar / st.barMax), vh = innerHeight;
+  r.top.classList.toggle("on", a > .01); r.bot.classList.toggle("on", a > .01);
+  r.top.style.height = (box.top + 1) + "px"; r.top.style.opacity = a;
+  r.bot.style.top = (box.bottom - 1) + "px"; r.bot.style.opacity = a;
+  r.sub.textContent = st.text; r.sub.style.opacity = st.sub; r.sub.classList.toggle("on", st.sub > .01);
+  r.sub.style.top = ((box.bottom - st.barMax * k + vh) / 2) + "px";
+  r.bar.classList.add("on"); r.bar.style.opacity = st.alpha;
+  r.bar.style.transform = "translateY(" + ((-100 + 100 * st.inK) * (1 - st.toTop) - 6 * st.toTop) + "px) scale(" + (1 - .3 * st.toTop) + ")";
+  r.bar.style.setProperty("--bb", st.ap.body); r.bar.style.setProperty("--ba", st.ap.accent);
+  r.bar.querySelector("small").textContent = st.rank; r.bar.querySelector("strong").textContent = st.name;
+  r.bar.querySelector(".fl").style.width = st.shown * 100 + "%"; r.bar.querySelector(".lag").style.width = st.lagF * 100 + "%";
+  r.bar.querySelector(".num").textContent = Math.ceil(st.maxHp * st.shown).toLocaleString("en-US") + " / " + Math.ceil(st.maxHp).toLocaleString("en-US");
+  r.bar.querySelector(".dead").style.opacity = st.dead;
+}
 function drawBossShadows(now) {
   for (const m of monsters) { if (!m.boss || m.compressed || m.hp <= 0) continue;
     const e = bossSeen(m, now), k = clamp(e / 2.2), w = (m.finalBoss ? 1.15 : .5) * 26;
     ctx.fillStyle = "rgba(12,8,6," + (.12 + .28 * k) + ")"; ctx.beginPath(); ctx.ellipse(m.x, m.y + 1, w * (.55 + .25 * k), w * .16, 0, 0, 7); ctx.fill(); }
 }
 function drawBossIntro(now) {
-  if (phase !== "battle") { bossFalls.length = 0; return; }
+  if (phase !== "battle") { bossFalls.length = 0; naBossUi(null); return; }
   for (const m of monsters) if (m.boss && !m.compressed && m.hp <= 0 && !m.fallRecorded) { m.fallRecorded = true;
     bossFalls.push({x:m.x, y:m.y, at:now / 1000, m, intro:m.introAt ?? now / 1000 - 9, seeded:Math.floor(m.x * 13 + m.y * 7)}); }
   const live = monsters.find(m => m.boss && !m.compressed && m.hp > 0), fall = bossFalls.find(b => now / 1000 - b.at < 3.2);
-  const boss = live ?? fall?.m; if (!boss) { drawDefeatBanner(now); return; }
+  const boss = live ?? fall?.m; if (!boss) { naBossUi(null); drawDefeatBanner(now); return; }
   const c = ctx, e = bossSeen(boss, now), W = field.width, H = field.height, sm = k => k * k * (3 - 2 * k);
   const f = clamp(boss.hp / boss.maxHp), gone = live ? 0 : now / 1000 - fall.at;
   c.save();
@@ -3259,31 +3393,15 @@ function drawBossIntro(now) {
   const plateAlpha = c.globalAlpha;
   // 黑邊：0.6 秒滑入，約 3.6 秒後退出
   const bar = 13 * sm(clamp(e / .6)) * (1 - sm(clamp((e - 3.6) / .7)));
-  if (bar > .1) { c.fillStyle = "#0b0807"; c.fillRect(0, 0, W, bar); c.fillRect(0, H - bar, W, bar);
-    const sub = clamp((e - .4) / .6) * clamp((3.4 - e) / .6); if (sub > 0) { c.globalAlpha = sub; c.fillStyle = "#e9d7b2"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.font = "4.4px 'Noto Sans TC', system-ui, sans-serif"; c.fillText(boss.finalBoss ? "地面開始震動……" : "有什麼巨大的東西靠近了", W / 2, H - bar / 2); c.globalAlpha = 1; } }
-  // 名牌：從上方滑入，血條由左到右填滿；約 3.8 秒後縮成戰鬥用血條停在上方
+  if (bar > .1) { c.fillStyle = "#0b0807"; c.fillRect(0, 0, W, bar); c.fillRect(0, H - bar, W, bar); }
+  const sub = clamp((e - .4) / .6) * clamp((3.4 - e) / .6);
+  // 名牌改成畫面上方中間的 DOM 牌子（不在戰場裡擋戰況）；黑邊往上下外側延伸
   const [rank, name] = bossTitles[boss.finalBoss ? 4 : boss.appearance] ?? bossTitles[0];
   const inK = sm(clamp((e - .5) / .7)), toTop = sm(clamp((e - 3.8) / .7)), fill = sm(clamp((e - 1.1) / .9));
-  const scale = 1 - .32 * toTop, pw = 150, ph = 26, top = (-30 + 50 * inK) * (1 - toTop) + 4 * toTop;
-  c.globalAlpha = plateAlpha * clamp((e - .5) / .6); c.translate(W / 2, top); c.scale(scale, scale); c.translate(-pw / 2, 0);
-  c.fillStyle = "#120c09"; c.fillRect(-1, -1, pw + 2, ph + 2); const gr = c.createLinearGradient(0, 0, 0, ph); gr.addColorStop(0, "#2c2219"); gr.addColorStop(1, "#1d1611"); c.fillStyle = gr; c.fillRect(0, 0, pw, ph);
-  c.strokeStyle = "#b8925a"; c.lineWidth = .5; c.strokeRect(1.5, 1.5, pw - 3, ph - 3);
-  const ap = bossAppearances[boss.finalBoss ? 4 : boss.appearance] ?? bossAppearances[0];
-  c.fillStyle = "#15100c"; c.fillRect(4, 4, 18, 18); c.fillStyle = ap.body; c.fillRect(7, 7, 12, 12); c.fillStyle = ap.accent; c.fillRect(7, 7, 12, 2.5);
-  c.fillStyle = "#f0d070"; c.fillRect(9, 11, 2.6, 2); c.fillRect(14.4, 11, 2.6, 2); c.fillStyle = "#150f0c"; c.fillRect(9.5, 15.5, 7, 1.4);
-  c.textAlign = "left"; c.textBaseline = "alphabetic";
-  c.font = "3.6px 'Noto Sans TC', system-ui, sans-serif"; c.fillStyle = "#c9b08a"; c.fillText("第 " + round + " 關 · " + rank, 26, 9.5);
-  c.font = "bold 7px 'Noto Sans TC', system-ui, sans-serif"; c.fillStyle = "#f6dca0"; c.fillText(name, 26, 19);
-  const bx = 70, by = 12, bw = pw - bx - 5, shown = Math.min(fill, f), lagF = boss.hpLag = Math.max(shown, (boss.hpLag ?? shown) - .25 / 60);
-  c.fillStyle = "#120c09"; c.fillRect(bx - .5, by - .5, bw + 1, 5); c.fillStyle = "#3a2c22"; c.fillRect(bx, by, bw, 4);
-  if (lagF > shown) { c.fillStyle = "#c9a36a"; c.fillRect(bx, by, bw * lagF, 4); }
-  c.fillStyle = "#b8473a"; c.fillRect(bx, by, bw * shown, 4); c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(bx, by, bw * shown, 1);
-  c.fillStyle = "rgba(18,12,9,.45)"; for (let i = 1; i < 10; i++) c.fillRect(bx + bw * i / 10, by, .3, 4);
-  c.font = "3.2px system-ui, sans-serif"; c.textAlign = "right"; c.fillStyle = "#d9c4a0";
-  c.fillText(Math.ceil(boss.maxHp * shown).toLocaleString("en-US") + "／" + Math.ceil(boss.maxHp).toLocaleString("en-US"), bx + bw, by + 9);
-  if (!live) { const st = sm(clamp((gone - .3) / .6)); c.globalAlpha *= st; c.fillStyle = "rgba(20,12,8,.78)"; c.fillRect(bx, by - 1, bw, 6);
-    c.textAlign = "center"; c.font = "bold 4.6px 'Noto Sans TC', system-ui, sans-serif"; c.fillStyle = "#d4ab68"; c.fillText("已擊敗", bx + bw / 2, by + 4); }
+  const shown = Math.min(fill, f), lagF = boss.hpLag = Math.max(shown, (boss.hpLag ?? shown) - .25 / 60);
+  naBossUi({bar, barMax:13, W, H, sub, text:boss.finalBoss ? "地面開始震動……" : "有什麼巨大的東西靠近了", rank:"第 " + round + " 關 · " + rank, name,
+    ap:bossAppearances[boss.finalBoss ? 4 : boss.appearance] ?? bossAppearances[0], inK, toTop, shown, lagF, maxHp:boss.maxHp,
+    alpha:plateAlpha * clamp((e - .5) / .6), dead:live ? 0 : sm(clamp((gone - .3) / .6))});
   c.restore(); c.globalAlpha = 1;
   drawDefeatBanner(now);
 }
@@ -3421,11 +3539,12 @@ function drawDefectorMarks(unit, time) {
 
 // ===== 第 22 批：戰鬥 HUD 隊伍面板（右上，固定 230×212；最多列 7 人，其餘顯示「另外 N 人」）=====
 const naParty = document.querySelector("#na-party");
+const towerHud = document.querySelector("#tower-hud");
 const naDefenseAlert = document.querySelector('.tower-floors [data-floor-room="defense"]');
 let naVersionShown = true;   // 第一次真的開戰後就收起版本小字，整場不再顯示
 let naPartyAt = 0, naPartyKey = "";
 function updateNaParty(now) {
-  const show = newArt() && phase === "battle";
+  const show = false; // 戰鬥中不顯示隊伍面板
   if (!show) { if (!naParty.hidden) { naParty.classList.remove("on"); naParty.hidden = true; naPartyKey = ""; } return; }
   if (naParty.hidden) { naParty.hidden = false; requestAnimationFrame(() => naParty.classList.add("on")); }
   if (now - naPartyAt < 200) return; naPartyAt = now;
@@ -3635,7 +3754,7 @@ function drawMoodFace(m, eh, time, ph) {
 }
 
 function drawLevelUps(now) {
-  if (newArt()) return drawNewLevelUps(now);
+  if (newArt()) return drawNewLevelUps(now, "badge");
   ctx.save();
   ctx.font = "bold 5px system-ui, sans-serif";
   ctx.textAlign = "center";
@@ -3762,7 +3881,7 @@ function paint(now) {
   paintGroundCoins(now);
   drawTowerHealth();
 
-  if (newArt()) { drawBossShadows(now); drawBossFalls(now); }
+  if (newArt()) { drawBossShadows(now); drawBossFalls(now); drawNewLevelUps(now, "light"); }
   const actors = monsters.filter(monster => !occludedEnemies.includes(monster)).map(monster => ({ y:monster.y,
     draw:() => monster.hostile ? drawHero(monster, now / 1000) : drawMonster(monster) }));
   for (const unit of visible) {
@@ -3773,9 +3892,11 @@ function paint(now) {
   if (phase === "battle") drawMeleeSparks(visible);
   drawSkills();
   drawLevelUps(now);
-  if (newArt()) { drawBossIntro(now); drawWaveHud(now); }
+  if (newArt()) { drawBossIntro(now); drawWaveHud(now); } else naBossUi(null);
   updateNaParty(now);
   if (naVersionShown && phase === "battle") { naVersionShown = false; const v = document.querySelector("#na-version"); if (v) { v.classList.add("gone"); setTimeout(() => v.remove(), 650); } }
+  { const f = towerHealth / rules.towerHealth, lv = f < .2 ? "4" : f < .4 ? "3" : f < .7 ? "2" : "1";
+    if (towerHud.dataset.hp !== lv) towerHud.dataset.hp = lv; }
   naDefenseAlert?.classList.toggle("na-tower-low", newArt() && towerHealth < rules.towerHealth * .7);
   updateUnitTooltip(visible, monsters);
   if (showUnlockGuide()) {
@@ -4503,7 +4624,7 @@ const shopStock = {
   canteen: [
     { name:"乾糧", stat:"food", amount:20, description:"飽足 +20。飽足越高，戰後結算時每秒回復越多生命（1～4）。準備期間暫停自然回血。" },
     { name:"清水", stat:"water", amount:20, description:"水份 +20。水份影響英雄戰鬥中的普攻速度（−1%～+8%）與閃避（最高 +3%）。" },
-    { name:"慰問禮盒", gift:true, description:"送一位隊友。收下後情緒 +1，正在發最後通牒的人會撤回通牒。" }
+    { name:"禮物", gift:true, description:"送一位隊友。有機會讓隊員心情改善。" }
   ],
   gear: []
 };
@@ -4518,36 +4639,32 @@ const giftRestockIn = () => 3 - elapsedBattles % 3;
 function sendGift(member) {
   const price = giftPrice();
   if (!member || member.dishwashUntil > elapsedBattles || giftStock <= 0 || balance < price) return false;
-  moveGold(-price, "operating", "慰問禮盒");
+  moveGold(-price, "operating", "禮物");
   const naBefore = moodOf(member);
   giftStock--;
-  if (Math.random() * 100 < giftChance()) {
-    if (member.ultimatum && moodOf(member) === 0) {
-      delete member.ultimatum;
-      member.mood = 1;
-      giftResult = member.name + "收下了禮盒，撤回最後通牒。";
-    } else {
-      member.mood = Math.min(4, moodOf(member) + 1);
-      giftResult = member.name + "收下了禮盒，心情好轉。";
-    }
-  } else giftResult = "禮盒被" + member.name + "冷冷擱在一旁。";
+  const thanked = Math.random() * 100 < giftChance();
+  if (thanked) {
+    if (member.ultimatum && moodOf(member) === 0) { delete member.ultimatum; member.mood = 1; }
+    else member.mood = Math.min(4, moodOf(member) + 1);
+    giftResult = member.name + "收下了禮物，抬起頭微笑向你感謝。";
+  } else giftResult = member.name + "收下了禮物，" + (Math.random() < .5 ? "平靜" : "冷冷") + "地跟你說了謝謝。";
   naSkit("gift", member, naBefore, moodOf(member), giftResult);
   return true;
 }
 
 const gearCatalog = [
-  { name:"破陣重劍", slot:"武器一", stat:"damage", amount:8, price:2300, maxDurability:30, repair:550, description:"普攻傷害 +8" },
-  { name:"岩脊胸甲", slot:"胸甲", stat:"armor", amount:30, price:3700, maxDurability:40, repair:1000, description:"減傷 30%" },
-  { name:"風行短靴", slot:"鞋子", stat:"speed", amount:35, price:1300, maxDurability:20, repair:200, description:"移動速度 +35%" },
-  { name:"疾影戒指", slot:"戒指", stat:"dodge", amount:18, price:1750, maxDurability:24, repair:350, description:"閃避率 +18%" },
-  { name:"鐵衛頭盔", slot:"頭盔", stat:"armor", amount:20, price:2650, maxDurability:34, repair:700, description:"減傷 20%" },
-  { name:"碎盾短刃", slot:"武器二", stat:"damage", amount:5, price:1450, maxDurability:22, repair:300, description:"普攻傷害 +5" },
-  { name:"遊俠護腰", slot:"腰帶", stat:"speed", amount:20, price:1550, maxDurability:26, repair:350, maxHealthBonus:20, description:"移動速度 +20%，生命上限 +20" },
-  { name:"斥候頭盔", slot:"頭盔", stat:"dodge", amount:12, price:1900, maxDurability:24, repair:400, description:"閃避率 +12%" },
-  { name:"厚皮戰靴", slot:"鞋子", stat:"armor", amount:12, price:1850, maxDurability:28, repair:420, description:"減傷 12%" },
-  { name:"皮革拳套", slot:"手套", stat:"damage", amount:4, price:1650, maxDurability:26, repair:380, description:"普攻傷害 +4" },
-  { name:"鐵扣護手", slot:"手套", stat:"armor", amount:10, price:2150, maxDurability:34, repair:540, description:"減傷 10%" },
-  { name:"晨露項鍊", slot:"項鍊", stat:"recovery", amount:2, price:1950, maxDurability:30, repair:460, description:"戰後自然回血每秒 +2" }
+  { name:"破陣重劍", slot:"武器一", stat:"damage", amount:8, price:2300, maxDurability:150, repair:550, description:"普攻傷害 +8" },
+  { name:"岩脊胸甲", slot:"胸甲", stat:"armor", amount:30, price:3700, maxDurability:200, repair:1000, description:"減傷 30%" },
+  { name:"風行短靴", slot:"鞋子", stat:"speed", amount:35, price:1300, maxDurability:100, repair:200, description:"移動速度 +35%" },
+  { name:"疾影戒指", slot:"戒指", stat:"dodge", amount:18, price:1750, maxDurability:120, repair:350, description:"閃避率 +18%" },
+  { name:"鐵衛頭盔", slot:"頭盔", stat:"armor", amount:20, price:2650, maxDurability:170, repair:700, description:"減傷 20%" },
+  { name:"碎盾短刃", slot:"武器二", stat:"damage", amount:5, price:1450, maxDurability:110, repair:300, description:"普攻傷害 +5" },
+  { name:"遊俠護腰", slot:"腰帶", stat:"speed", amount:20, price:1550, maxDurability:130, repair:350, maxHealthBonus:20, description:"移動速度 +20%，生命上限 +20" },
+  { name:"斥候頭盔", slot:"頭盔", stat:"dodge", amount:12, price:1900, maxDurability:120, repair:400, description:"閃避率 +12%" },
+  { name:"厚皮戰靴", slot:"鞋子", stat:"armor", amount:12, price:1850, maxDurability:140, repair:420, description:"減傷 12%" },
+  { name:"皮革拳套", slot:"手套", stat:"damage", amount:4, price:1650, maxDurability:130, repair:380, description:"普攻傷害 +4" },
+  { name:"鐵扣護手", slot:"手套", stat:"armor", amount:10, price:2150, maxDurability:170, repair:540, description:"減傷 10%" },
+  { name:"晨露項鍊", slot:"項鍊", stat:"recovery", amount:2, price:1950, maxDurability:150, repair:460, description:"戰後自然回血每秒 +2" }
 ];
 const maxGearOffers = 6;
 
@@ -4587,7 +4704,7 @@ function isDelayedSpawn(index, total) {
 }
 
 function delayedEnemySpeed(monster) {
-  return monster.delayedAdvance ? 1 - delayResearchLevel / 10 : 1;
+  return waveTime >= 3 ? 1 - delayResearchLevel / 10 : 1;   // 開戰 3 秒後，所有敵方減速（每級 −10%）
 }
 
 let towerRepairs = 0;
@@ -4603,7 +4720,7 @@ function restoreTowerHealth(percent = towerRepairPercent) {
 }
 const emergencyRepairPrice = () => 50000 + 7500 * emergencyRepairs + 1250 * emergencyRepairs * (emergencyRepairs - 1);
 const emergencyRepair = document.querySelector("#emergency-repair");
-const emergencyRepairPercent = 15;
+const emergencyRepairPercent = 30;
 const repairWarning = document.querySelector("#repair-warning");
 const repairWarningBuy = document.querySelector("#repair-warning-buy");
 let repairPromptShown = false;
@@ -4615,7 +4732,7 @@ function showRepairWarning() {
   document.querySelector("#repair-warning-detail").textContent = "剩餘生命 " + Math.ceil(towerHealth) + "／" +
     rules.towerHealth + (balance < price ? " · 金幣不足" : "");
   repairWarningBuy.disabled = balance < price;
-  repairWarningBuy.textContent = "緊急搶修 15% · " + price.toLocaleString("en-US") + " 金";
+  repairWarningBuy.textContent = "緊急搶修 " + emergencyRepairPercent + "% · " + price.toLocaleString("en-US") + " 金";
   repairWarning.showModal();
   return true;
 }
@@ -5288,15 +5405,25 @@ function occupiedRooms() {
 
 function residentBusinessIncome(key, level = underground.businesses[key]) {
   if (!level) return 0;
+  if (key === "cafe" && cafeHas("seats") && cafeHas("menu")) {   // 兩項都蓋：各自的增幅相加（和只蓋一項時拿到的增幅一樣），不互相加乘
+    const saved = [underground.cafeSeats, underground.cafeMenu, underground.cafeFocus];
+    const run = (seats, menu, lv) => { underground.cafeSeats = seats; underground.cafeMenu = menu; underground.cafeFocus = undefined; return residentBusinessIncome(key, lv); };
+    const base = run(false, false, 1), seats = run(true, false, 2), menu = run(false, true, 2);
+    [underground.cafeSeats, underground.cafeMenu, underground.cafeFocus] = saved;
+    return base + (seats - base) + (menu - base);
+  }
   const shop = undergroundBusinesses[key];
-  const capital = shop.price + (level === 2 ? shop.upgrade : 0);
-  const cafeSeating = key === "cafe" && underground.cafeFocus === "seats";
+  const cafe = key === "cafe", seatsDone = cafe && cafeHas("seats"), menuDone = cafe && cafeHas("menu");
+  const capital = shop.price + (cafe ? shop.upgrade * (seatsDone + menuDone) : level === 2 ? shop.upgrade : 0);
+  const cafeSeating = seatsDone;
   const seats = key === "cafe" || level === 1 ? 140 : 220;
   const demand = Math.min(cafeSeating ? 1.6 : 1, (population ?? 0) / seats);
-  const operatingBonus = key === "cafe" && underground.cafeFocus === "seats" ? .01 :
-    key === "forestry" && underground.forestryMode === "wood" ? 0 : .015;
-  return improvedRevenue(key, Math.round(capital * 12 * (shop.rate + (level === 2 ? operatingBonus : 0)) * demand));
+  const operatingBonus = cafe ? (seatsDone ? .01 : 0) + (menuDone ? .015 : 0) :
+    level === 2 ? (key === "forestry" && underground.forestryMode === "wood" ? 0 : .015) : 0;
+  return improvedRevenue(key, Math.round(capital * 12 * (shop.rate + operatingBonus) * demand));
 }
+// 咖啡廳兩項擴建（擴大座位、改善餐點）各自獨立，可以同時施工、兩項都蓋；舊存檔的 cafeFocus 視為已蓋其中一項
+function cafeHas(kind) { return Boolean(underground["cafe" + (kind === "seats" ? "Seats" : "Menu")]) || underground.cafeFocus === kind; }
 
 const karaokeBaseFee = 50000;
 const karaokeAfterglow = ["餘韻未散", "還在回味上次的歌聲", "大家嗓子還沒恢復", "歡唱餘溫還在"];
@@ -5336,8 +5463,7 @@ function buildKaraokeBill() {
       rows.push({name:(member?.name ?? "你") + " · " + picks, cost});
     });
   }
-  const success = Math.random() < .7;
-  return {rows, total, success};
+  return {rows, total};
 }
 
 const karaokeDialog = document.querySelector("#karaoke-dialog");
@@ -5351,11 +5477,11 @@ function openKaraokeBill() {
   underground.karaokeCooldownUntil = elapsedBattles + 5;
   underground.karaokePhrase = ((underground.karaokePhrase ?? -1) + 1) % karaokeAfterglow.length;
   karaokeBill = buildKaraokeBill();
-  if (karaokeBill.success) for (const member of recruits) if (!isWashing(member)) {
-    member.mood = Math.min(4, moodOf(member) + 2);
+  for (const member of recruits) if (!isWashing(member) && Math.random() < .6) {
+    member.mood = Math.min(4, moodOf(member) + 1);
     if (moodOf(member) > 0) delete member.ultimatum;
   }
-  underground.karaokeBill = {items:karaokeBill.rows, target:karaokeBill.total, success:karaokeBill.success};
+  underground.karaokeBill = {items:karaokeBill.rows, target:karaokeBill.total};
   renderKaraokeBill("bill");
   karaokeDialog.showModal();
 }
@@ -5367,7 +5493,7 @@ function renderKaraokeBill(step) {
   const money = value => value.toLocaleString("en-US") + " 金";
   if (step === "bill") {
     body.innerHTML = '<p class="karaoke-rows">' + bill.rows.map(row => '<span>' + row.name + ' · ' + money(row.cost) + '</span>').join('') + '</p><p><strong>合計 ' +
-      money(bill.total) + '</strong></p><p>' + (bill.success ? '唱得很盡興，全隊情緒 +2。' : '氣氛普通，大家情緒沒變。') + '</p>';
+      money(bill.total) + '</strong></p><p>' + '大家唱到很晚才散場。' + '</p>';
     actions.innerHTML = '<button type="button" data-karaoke="pay"' + (balance < bill.total ? ' disabled' : '') + '>付款</button>' +
       (balance < bill.total ? ' <button type="button" data-karaoke="broke">付不起</button>' : '');
     return;
@@ -5409,7 +5535,7 @@ karaokeDialog.addEventListener("click", event => {
   } else return;
   karaokeBill = null;
   karaokeDialog.close();
-  if (choice !== "wash") naSkit("ktv", null, 0, 0, "唱完歌，全隊哼著歌回來了。");
+  if (choice !== "wash") naSkit("ktv", null, 0, 0, "唱完歌，大家陸續回到塔裡。");
   playSound("pay");
   updateGoldDisplay();
   if (payDialog.open) {
@@ -5861,7 +5987,7 @@ function departmentScene(room) {
       actors += actor(cafe && sale.product === "乳品" ? "milk" : "crate",sale.product + "補貨",
         "店員：上場賣出 " + sale.units + " 份" + sale.product + "，入帳 " + sale.gold + " 金。",45 + index * 9,72 + index * 7,55);
     });
-    if (cafe && underground.cafeFocus === "seats") actors += actor("cup","擴座區","店員：這桌是擴座後添的。",67,67,34);
+    if (cafe && cafeHas("seats")) actors += actor("cup","擴座區","店員：這桌是擴座後添的。",67,67,34);
   } else if (room === "hospital") {
     caption = "診間 · 戰後補血費減半";
     actors = actor("medicine","醫藥箱","醫護：醫院營運期間，全隊補血費減半。",30,75);
@@ -6288,25 +6414,6 @@ function renderCity() {
     '%</p>' + airQualityReport() + (underground.openedAt === null ? '<p>請先在 B2 開啟地下城計畫。</p>' :
       mostUrgent + '<div class="city-tabs">' + filters + '</div><div class="city-projects">' + projects + '</div>' + navigation) +
     '</div></div>';
-  if (newArt()) info.insertAdjacentHTML("beforeend", naTowerMap());
-}
-
-// ===== 第 34 批：地下城大地圖（塔樓剖面：地上 7F～1F、地下 B1～B13；已開放上色、未開放虛線＋開放條件、施工中斜紋、剛開放慢慢發光；點一下就去那層）=====
-const naMapFloors = [["finance","7F","財務室","第 11 關"],["defense","6F","防禦部","第 5 關"],["investment","5F","投資部","第 6 關"],["loan","4F","借貸部","第 4 關"],
-  ["gear","3F","裝備部門","第 3 關"],["canteen","2F","地精商店","第 2 關"],["hall","1F","英雄大廳",""],["recruit","B1","招募部","100 金"],["housing","B2","住宿區","第 10 關"],
-  ["works","B3","農業與水","第 12 關"],["tavern","B4","酒館","第 13 關"],["clay","B5","黏土工坊","第 15 關"],["forestry","B6","林場與家具","第 17 關"],["cafe","B7","咖啡廳","第 18 關"],
-  ["market","B8","超市","第 19 關"],["karaoke","B9","KTV","第 20 關"],["hospital","B10","醫院","第 21 關"],["church","B11","教堂","第 22 關"],["school","B12","學校","第 24 關"],["disco","B13","Disco","第 26 關"]];
-function naTowerMap() {
-  const building = new Set([...(underground.construction?.values?.() ?? [])].map(job => job.room));
-  const cell = ([key, tag, name, need], i) => {
-    const btn = document.querySelector('.tower-floors [data-floor-room="' + key + '"]');
-    const open = btn && !btn.hidden, fresh = btn?.classList.contains("floor-new");
-    const state = !open ? "locked" : building.has(key) ? "build" : fresh ? "new" : "open";
-    return '<button type="button" class="na-map-floor" data-state="' + state + '" data-room="' + key + '"' + (open ? '' : ' disabled') +
-      (open ? ' onclick="document.querySelector(\'.tower-floors [data-floor-room=' + key + ']\').click()"' : '') + '><b>' + tag + '</b><span>' + name + '</span><small>' +
-      (state === "locked" ? need + "開放" : state === "build" ? "施工中" : state === "new" ? "新開放" : "") + '</small></button>' + (i === 6 ? '<div class="na-map-ground" aria-hidden="true"></div>' : '');
-  };
-  return '<section class="na-tower-map" aria-label="塔樓剖面圖"><h3>塔樓剖面 <small>點已開放的樓層前往</small></h3><div class="na-map-col">' + naMapFloors.map(cell).join("") + '</div></section>';
 }
 
 function residentGrowthBonuses() {
@@ -6577,11 +6684,10 @@ function renderUnderground() {
     }
     info.innerHTML = header + (level ?
       '<p>' + profitLabel(residentBusinessIncome(floorName)) + ' · 隨人口與規模增加</p>' +
-      (level < 2 ? (floorName === "cafe" ?
-        purchase("cafe-seats", "擴大座位", business.upgrade) + " " +
-          purchase("cafe-menu", "改善餐點", business.upgrade) :
-        purchase("business-upgrade", business.upgradeLabel, business.upgrade)) :
-      '<p>已完成擴建' + (floorName === "cafe" ? " · " + (underground.cafeFocus === "seats" ? "擴大座位" : "改善餐點") : "") + '</p>') :
+      (floorName === "cafe" ? (!cafeHas("seats") ? purchase("cafe-seats", "擴大座位", business.upgrade) + " " : "") +
+          (!cafeHas("menu") ? purchase("cafe-menu", "改善餐點", business.upgrade) : "") +
+          (cafeHas("seats") || cafeHas("menu") ? '<p>已完成 · ' + [cafeHas("seats") && "擴大座位", cafeHas("menu") && "改善餐點"].filter(Boolean).join("、") + '</p>' : '') :
+       level < 2 ? purchase("business-upgrade", business.upgradeLabel, business.upgrade) : '<p>已完成擴建</p>') :
       '<p>開業預估 ' + profitLabel(residentBusinessIncome(floorName, 1)) + '</p>' +
       purchase("business-build", "建造並開業", business.price));
     if (floorName === "forestry" && level === 2) {
@@ -6594,11 +6700,11 @@ function renderUnderground() {
       const bill = underground.karaokeBill;
       const booked = underground.karaokeBooking;
       info.innerHTML += '<p>全隊唱歌預估約 <strong>' + karaokeGuess().toLocaleString("en-US") +
-        ' 金</strong>（實際可能 ±20%，最低 5 萬）· 70% 機率全隊情緒 +2 · 下一場打完結帳</p><button data-room-action="underground-karaoke-party"' +
+        ' 金</strong>（實際可能 ±20%，最低 5 萬）· 下一場打完結帳</p><button data-room-action="underground-karaoke-party"' +
         (booked || karaokeCooldown() ? ' disabled' : '') + '>' + (booked ? '已預約包廂 · 約 ' + karaokeGuess().toLocaleString("en-US") + ' 金' : karaokeCooldown() ?
           karaokeAfterglow[underground.karaokePhrase ?? 0] + ' · 再 ' + karaokeCooldown() + ' 場' : '帶全隊去唱歌 · 約 ' + karaokeGuess().toLocaleString("en-US") + ' 金') + '</button><p>' +
         (recruits.map(member => member.name + ' · ' + moodText(member)).join('　') || '目前沒有傭兵') + '</p>' +
-        (bill ? '<p>最近帳單 ' + bill.target.toLocaleString("en-US") + ' 金 · ' + (bill.success ? '傭兵情緒提升' : '情緒持平') + '</p>' : '');
+        (bill ? '<p>最近帳單 ' + bill.target.toLocaleString("en-US") + ' 金</p>' : '');
     }
     return;
   }
@@ -6689,7 +6795,48 @@ function financeChart(history) {
       history[last].attempt + ' 場</text>' : '') + '</svg>';
 }
 
+// 財務室收支明細（電腦版）：左右對稱的帳本，各列前 5 名＋「…其他」；借款、本金、買賣投資、還款另列「資金往來」
+const financingNames = new Set(["借款入帳","到期本金返還","買進投資","賣出投資","貸款還款"]);
+function ledgerTotals(history) {
+  const totals = {};
+  for (const row of history) for (const [name, line] of Object.entries(row.lines)) {
+    const total = totals[name] ??= {income:0, expense:0}; total.income += line.income; total.expense += line.expense; }
+  return totals;
+}
+function ledgerColumn(totals, key, limitRows, money, financing = false) {
+  const rows = Object.entries(totals).filter(([name, line]) => line[key] > 0 && financingNames.has(name) === financing).sort((a,b) => b[1][key] - a[1][key]);
+  const sumAll = rows.reduce((t, [, line]) => t + line[key], 0);
+  const shown = limitRows ? rows.slice(0, limitRows) : rows, rest = rows.slice(shown.length);
+  const color = key === "income" ? "in" : "out";
+  return '<div class="ledger-col ledger-' + color + '"><div class="ledger-head"><strong>' + (financing ? (key === "income" ? "資金流入" : "資金流出") : key === "income" ? "收入" : "支出") +
+    '</strong><span>合計 ' + money(sumAll) + '</span></div>' +
+    (shown.map(([name, line], i) => '<div class="ledger-row' + (i < 3 && !financing ? ' top' : '') + '"><span>' + name + '</span><b>' + money(line[key]) +
+      '</b><i style="width:' + (sumAll ? Math.max(1, line[key] * 100 / sumAll) : 0).toFixed(1) + '%"></i></div>').join("")) +
+    (rest.length ? '<div class="ledger-row more"><span>… 其他 ' + rest.length + ' 項</span><b>' + money(rest.reduce((t, [, line]) => t + line[key], 0)) + '</b></div>' : '') +
+    (rows.length ? '' : '<div class="ledger-row empty"><span>沒有紀錄</span></div>') + '</div>';
+}
+function openFinanceReport() {
+  const history = financeWindow ? financeHistory.slice(-financeWindow) : financeHistory;
+  const money = amount => Math.round(amount).toLocaleString("en-US") + " 金", totals = ledgerTotals(history);
+  const sum = (key, financing) => Object.entries(totals).filter(([name]) => financingNames.has(name) === financing).reduce((t, [, line]) => t + line[key], 0);
+  let dialog = document.querySelector("#finance-report-dialog");
+  if (!dialog) { dialog = document.createElement("dialog"); dialog.id = "finance-report-dialog"; document.body.append(dialog);
+    dialog.addEventListener("click", event => { if (event.target.closest("[data-close-report]")) dialog.close(); }); }
+  const net = sum("income", false) - sum("expense", false);
+  dialog.innerHTML = '<button type="button" class="report-close" data-close-report aria-label="關閉">✕</button><h2>完整收支報告 <small>' +
+    (financeWindow ? '近 ' + financeWindow + ' 場' : '全時期') + '</small></h2><div class="ledger-grid">' + ledgerColumn(totals, "income", 0, money) + ledgerColumn(totals, "expense", 0, money) + '</div>' +
+    '<p class="ledger-net">本業淨額 <b class="' + (net >= 0 ? 'in' : 'out') + '">' + (net >= 0 ? '+' : '−') + money(Math.abs(net)) + '</b></p>' +
+    '<h3>資金往來 <small>借錢、還錢、投資本金，不算賺或花</small></h3><div class="ledger-grid">' + ledgerColumn(totals, "income", 0, money, true) + ledgerColumn(totals, "expense", 0, money, true) + '</div>';
+  if (!dialog.open) dialog.showModal();
+}
+document.addEventListener("click", event => { if (event.target.closest("[data-finance-full]")) openFinanceReport(); });
+
 function financeBreakdown(history, money) {
+  if (!phoneLayout.matches) {
+    const totals = ledgerTotals(history);
+    return '<div class="ledger-grid">' + ledgerColumn(totals, "income", 5, money) + ledgerColumn(totals, "expense", 5, money) +
+      '</div><button type="button" class="ledger-full" data-finance-full>完整報告（含資金往來）</button>';
+  }
   const totals = {};
   for (const row of history) {
     for (const [name, line] of Object.entries(row.lines)) {
@@ -6865,7 +7012,7 @@ function renderManagementRoom() {
     const dps = damage * arrowsPerShot / estimatedCycle;
     const research = delayResearch[delayResearchLevel];
     const researchStatus = !research ? "已滿級" : victories < research.wins ?
-      "通過第 " + research.wins + " 關開放" : "下一階 −" + (delayResearchLevel + 1) * 10 +
+      "通過第 " + research.wins + " 關開放" : "下一階 " + (delayResearchLevel + 1) * 10 +
         "% · " + research.price.toLocaleString("en-US") + " 金";
     info.innerHTML = '<h2>六樓防禦部</h2><p>塔樓生命 ' + Math.ceil(towerHealth) + ' / ' + rules.towerHealth +
       '</p><p><strong>箭塔 ' + (selectedCard + 1) + '</strong><br> 射擊速度 ' +
@@ -6879,7 +7026,7 @@ function renderManagementRoom() {
         balance < damagePrice) +
       option("bow-arrow", arrowsPerShot >= maxBowArrows ? "已達上限 · 每次 " + maxBowArrows + " 支箭" : "每次多射 1 支箭 · " +
         extraArrowPrice(bow).toLocaleString("en-US") + " 金幣", arrowsPerShot >= maxBowArrows || balance < extraArrowPrice(bow)) +
-      (victories >= delayResearch[0].wins ? option("delay-research", "阻滯工程 · 後段移速 −" +
+      (victories >= delayResearch[0].wins ? option("delay-research", "阻滯工程 · 開戰 3 秒後敵方減速 " +
         delayResearchLevel * 10 + "% · " + researchStatus,
         !research || victories < research.wins || balance < research.price) : "");
     return;
@@ -7068,10 +7215,10 @@ function renderGearShop() {
     const equipped = unit.gear?.[position];
     const label = position + (equipped ? ' · ' + equipped.name : ' · 空位');
     const durability = equipped ? Math.round(equipped.durability / equipped.maxDurability * 100) : 0;
-    return '<button type="button" class="doll-slot' + (equipped ? ' equipped' : '') +
+    return '<button type="button" class="doll-slot' + (equipped ? ' equipped' : '') + gearWearClass(equipped) +
       (acceptsGear(unit,item,position) ? ' gear-compatible' : '') + '" data-room-action="inspect-shop-gear" data-gear-slot="' +
       position + '" title="' + label + '" aria-label="' + label + '" aria-pressed="' + (inspectedGearSlot === position) +
-      '" style="grid-area:' + row + ' / ' + column + '">' + heroIcon(icon) + '<small>' + position + '</small>' +
+      '" style="grid-area:' + row + ' / ' + column + '">' + heroIcon(icon) + '<small>' + (newArt() && equipped ? equipped.name : position) + '</small>' +
       (equipped ? '<i style="width:' + durability + '%"></i>' : '') + '</button>';
   }).join("");
   const buy = item ? dollSlots.filter(([slot]) => acceptsGear(unit,item,slot)).map(([slot]) =>
@@ -7159,10 +7306,9 @@ function renderShop(preserveSupplyScene = false) {
     const giftSelector = recruits.length ? '<label>給誰 <select id="shop-recipient">' + recruits.map((member, index) =>
       '<option value="' + (index + 1) + '"' + (index + 1 === shopRecipient ? ' selected' : '') + '>' + member.name + ' · ' +
       moodText(member) + '</option>').join("") + '</select></label>' : '<p>目前沒有隊友。</p>';
-    const giftControls = '<h2>二樓地精商店</h2><p>慰問禮盒 · ' + (giftStock > 0 ? price.toLocaleString("en-US") + ' 金 · 庫存 ' + giftStock :
-      '禮物還在準備中 · 再 ' + giftRestockIn() + ' 場補貨') + '<br>' + item.description + '<br>收下機率 ' +
-      Math.round(giftChance()) + '%（看全隊氣氛）</p>' + giftSelector + '<div class="shop-purchases"><p><button data-room-action="send-gift"' +
-      (!recruits.length || giftStock <= 0 || balance < price ? ' disabled' : '') + '>送出禮盒</button></p>' +
+    const giftControls = '<h2>二樓地精商店</h2><p>禮物 · ' + (giftStock > 0 ? price.toLocaleString("en-US") + ' 金 · 庫存 ' + giftStock :
+      '禮物還在準備中 · 再 ' + giftRestockIn() + ' 場補貨') + '<br>' + item.description + '</p>' + giftSelector + '<div class="shop-purchases"><p><button data-room-action="send-gift"' +
+      (!recruits.length || giftStock <= 0 || balance < price ? ' disabled' : '') + '>送出禮物</button></p>' +
       (giftResult ? '<p>' + giftResult + '</p>' : '') + '</div>';
     const giftParty = [hero, ...recruits.map(member => member.unit)];
     renderEnhancementShop(giftParty, giftParty[shopRecipient] ?? hero);
@@ -7326,6 +7472,28 @@ function skillLabel(role) {
   return role.gem + ' · 冷卻 ' + role.cooldown + ' 秒 · ' + role.description;
 }
 
+function gearWearClass(gear) {
+  if (!gear) return "";
+  if (gear.durability <= 0) return " gear-broken";
+  return gear.durability <= gear.maxDurability * .15 ? " gear-low" : "";
+}
+function partyUnits() { return [hero, ...recruits.map(member => member.unit)]; }
+function teamRepairCost() {
+  return partyUnits().reduce((sum, unit) => sum + Object.values(unit?.gear ?? {})
+    .reduce((inner, gear) => inner + (gear.durability < gear.maxDurability ? gear.repair : 0), 0), 0);
+}
+function hasBrokenGear(unit) { return Object.values(unit?.gear ?? {}).some(gear => gear.durability <= 0); }
+function gearRepairRow(unit) {
+  const position = heroPanelMode === "gear" ? dollSlots[heroDetailIndex]?.[0] : null;
+  const gear = position ? unit.gear?.[position] : null;
+  const total = teamRepairCost();
+  const one = !gear ? '點選裝備' : gear.durability >= gear.maxDurability ? '耐久已滿' : '修理 · ' + gear.repair.toLocaleString("en-US") + ' 金';
+  const oneOff = !gear || gear.durability >= gear.maxDurability || balance < gear.repair;
+  const all = total ? '全隊修理 · ' + total.toLocaleString("en-US") + ' 金' : '裝備完好';
+  return '<div class="gear-repair-row"><button type="button" data-room-action="repair-one"' + (oneOff ? ' disabled' : '') + '>' + one +
+    '</button><button type="button" data-room-action="repair-team"' + (!total || balance < total ? ' disabled' : '') + '>' + all + '</button></div>';
+}
+
 function renderHeroPanel(unit, contract) {
   const hp = Math.ceil(unit.hp);
   const maxHp = heroMaxHealth(unit);
@@ -7333,11 +7501,11 @@ function renderHeroPanel(unit, contract) {
   const equipmentSlots = dollSlots.map(([position, icon, row, column], index) => {
     const gear = unit.gear?.[position];
     const durability = gear ? Math.round(100 * gear.durability / gear.maxDurability) : 0;
-    const label = position + (gear ? ' · ' + gear.name + ' · ' + gear.durability + '/' + gear.maxDurability : ' · 空位');
-    return '<button type="button" class="doll-slot' + (gear ? ' equipped' : '') + '" data-room-action="hero-gear-detail" data-index="' +
+    const label = position + (gear ? ' · ' + gear.name + ' · ' + gear.durability + '/' + gear.maxDurability + (gear.durability <= 0 ? ' · 已損壞' : '') : ' · 空位');
+    return '<button type="button" class="doll-slot' + (gear ? ' equipped' : '') + gearWearClass(gear) + '" data-room-action="hero-gear-detail" data-index="' +
       index + '" aria-label="' + label + '" title="' + label + '" aria-pressed="' +
       (heroPanelMode === "gear" && heroDetailIndex === index) + '" style="grid-area:' + row + ' / ' + column + '">' +
-      heroIcon(icon) + (gear ? '<i style="width:' + durability + '%"></i>' : '') + '</button>';
+      heroIcon(icon) + (gear ? '<i style="width:' + durability + '%"></i>' : '') + (gear && gear.durability <= 0 ? '<b class="gear-tag">壞</b>' : '') + '</button>';
   }).join("");
   const sockets = unit.gems.map((gem, slot) => {
     const locked = slot >= unlocked;
@@ -7362,7 +7530,7 @@ function renderHeroPanel(unit, contract) {
     const position = dollSlots[heroDetailIndex][0];
     const gear = unit.gear?.[position];
     detail = '<p><strong>' + position + '</strong> · ' + (gear ? gear.name + ' · 耐久 ' + gear.durability + '/' + gear.maxDurability : '空位') + '</p>' +
-      (gear?.description ? '<small>' + gear.description + '</small>' : '');
+      (gear?.durability <= 0 ? '<small class="gear-broken-note">已損壞 · 沒有效果</small>' : gear?.description ? '<small>' + gear.description + '</small>' : '');
   } else if (heroPanelMode === "skill" && heroDetailIndex >= 0) {
     const slot = heroDetailIndex;
     const gem = unit.gems[slot];
@@ -7417,7 +7585,8 @@ function renderHeroPanel(unit, contract) {
     (contract ? '<span title="每場薪資 ' + contract.wage + ' 金 · 欠付 ' + (contract.misses ?? 0) + ' 次">' + moodChip(contract) + '</span>' : '') +
     '</div><div class="hero-loadout"><div class="hero-doll"><span class="hero-figure" aria-hidden="true" style="--band:' +
     (contract?.band ?? bandColors[0]) + '"></span>' + equipmentSlots + '</div><div class="hero-skill-grid">' + sockets +
-    '</div></div><div class="hero-inspect" aria-live="polite">' + detail + '</div>' + bag;
+    '</div></div><div class="hero-inspect' + (heroPanelMode === "gear" ? ' gear-mode' : '') + '" aria-live="polite">' + detail +
+    (heroPanelMode === "gear" && !phoneLayout.matches ? gearRepairRow(unit) : '') + '</div>' + bag;
 }
 
 function renderTeamOutput(members) {
@@ -7835,8 +8004,7 @@ function renderTowerRoom() {
     return;
   }
   if (recruitmentClosed) {
-    info.innerHTML = "<h2>地下一樓</h2><p>地下人口 " + population +
-      " 人</p><p>本次準備已招募一人。</p>";
+    info.innerHTML = "<h2>地下一樓</h2><p>本次準備已招募一人。</p>";
     return;
   }
   if (!hall && !recruitmentUnlocked) {
@@ -7867,7 +8035,8 @@ function renderTowerRoom() {
     const name = hall && index === 0 ? "你" : (hall ? members[index]?.name : candidates[index]?.name) ?? "空位";
     card.innerHTML = (hall && index < members.length ? portrait(members[index]?.band ?? bandColors[0]) : "") +
       "<strong>" + name + "</strong>" + (role ? "<small>" + role.title + "</small>" : "") +
-      (!hall ? "<small>每波 " + role.wage + " 金幣</small>" : "");
+      (!hall ? "<small>每波 " + role.wage + " 金幣</small>" : "") +
+      (hall && index < members.length && hasBrokenGear(members[index]?.unit ?? hero) ? '<i class="gear-alert" title="有裝備損壞"></i>' : "");
     card.disabled = hall && index >= members.length;
     roster.append(card);
   }
@@ -7880,8 +8049,7 @@ function renderTowerRoom() {
     renderTeamOutput(members);
   } else {
     const {name, role} = candidates[selectedCard];
-    info.innerHTML = "<h2>" + name + " · " + role.title + "</h2><p>地下人口 " + population +
-      " 人</p><p>" + role.gem + " · " + role.cooldown + " 秒冷卻<br>" + role.description +
+    info.innerHTML = "<h2>" + name + " · " + role.title + "</h2><p>" + role.gem + " · " + role.cooldown + " 秒冷卻<br>" + role.description +
       '</p><button data-room-action="hire">招募 · ' + nextRecruitmentFee() + ' 金幣</button>' +
       (recruits.length >= heroSlotCount() - 1 ? "<p>隊伍已滿</p>" : "");
     if (recruitedRound === round) info.insertAdjacentHTML("beforeend", "<p>本次準備已招募一人。</p>");
@@ -8090,9 +8258,7 @@ towerCard.addEventListener("click", async event => {
     const cafeUpgrade = floorName === "cafe" && ["cafe-seats", "cafe-menu"].includes(key);
     const room = floorName;
     const jobKey = room + ":" + key;
-    const upgradePending = ["business-upgrade","cafe-seats","cafe-menu"].some(
-      option => underground.construction.has(room + ":" + option));
-    if (underground.construction.has(jobKey) || ((key === "business-upgrade" || cafeUpgrade) && upgradePending)) return;
+    if (underground.construction.has(jobKey) || (cafeUpgrade && cafeHas(key.slice(5)))) return;
     let finish;
     const price = key === "farm" || key === "water" ? foodWaterProjectPrice(key, underground[key]) :
       key === "housing" ? housingPrice : key === "comfort" ? comfortPrice :
@@ -8117,11 +8283,13 @@ towerCard.addEventListener("click", async event => {
         if (room === "church") underground.churchAt = elapsedBattles;
         if (room === "school") underground.schoolAt = elapsedBattles;
       };
-    } else if (underground.openedAt !== null && business && (key === "business-upgrade" || cafeUpgrade) && underground.businesses[floorName] === 1) {
+    } else if (underground.openedAt !== null && business && cafeUpgrade && underground.businesses[floorName] >= 1) {
       finish = () => {
         underground.businesses[room] = 2;
-        if (cafeUpgrade) underground.cafeFocus = key.slice(5);
+        underground[key === "cafe-seats" ? "cafeSeats" : "cafeMenu"] = true;
       };
+    } else if (underground.openedAt !== null && business && key === "business-upgrade" && underground.businesses[floorName] === 1) {
+      finish = () => { underground.businesses[room] = 2; };
     } else if (underground.openedAt !== null && floorName === "works" &&
         (key === "farm" || key === "water") && underground[key] < 6) {
       finish = () => { underground[key]++; };
@@ -8184,6 +8352,19 @@ towerCard.addEventListener("click", async event => {
     if (!cost || balance < cost) return;
     for (const supply of supplies) moveGold(-teamRefillCost(party, supply), "operating", supply.stat === "food" ? "食物" : "飲水");
     for (const unit of party) for (const supply of supplies) unit[supply.stat] = 100;
+    playSound("pay");
+  } else if (action === "repair-team" && floorName === "hall") {
+    const total = teamRepairCost();
+    if (!total || balance < total) return;
+    moveGold(-total, "operating", "裝備維修");
+    for (const unit of partyUnits()) for (const gear of Object.values(unit.gear ?? {})) gear.durability = gear.maxDurability;
+    playSound("pay");
+  } else if (action === "repair-one" && floorName === "hall") {
+    const unit = selectedCard === 0 ? hero : recruits[selectedCard - 1]?.unit;
+    const gear = unit?.gear?.[dollSlots[heroDetailIndex]?.[0]];
+    if (!gear || balance < gear.repair || gear.durability >= gear.maxDurability) return;
+    moveGold(-gear.repair, "operating", "裝備維修");
+    gear.durability = gear.maxDurability;
     playSound("pay");
   } else if (repairSlot && floorName === "gear") {
     const gear = targetUnit?.gear?.[repairSlot];
